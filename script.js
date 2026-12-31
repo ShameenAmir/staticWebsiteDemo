@@ -1,28 +1,25 @@
 
-// Mobile navigation menu
-function toggleMenu() {
-    const navLinks = document.getElementById("navLinks");
-    navLinks.classList.toggle("active");
+// Learn More button
+function showMessage() {
+    alert("Welcome! Thank you for visiting my portfolio website.");
 }
 
-// Close mobile menu after clicking a link
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navLinks")
-            .classList.remove("active");
-    });
-});
+// Contact button
+function contactMe() {
+    alert("You can contact me at: example@gmail.com");
+}
 
-// Contact form
-document.getElementById("contactForm")
-    .addEventListener("submit", function(event) {
+// Dark Mode functionality
+const themeBtn = document.getElementById("themeBtn");
 
-    event.preventDefault();
+themeBtn.addEventListener("click", function() {
 
-    const name = document.getElementById("name").value;
+    document.body.classList.toggle("dark-mode");
 
-    document.getElementById("formMessage").textContent =
-        "Thank you, " + name + "! Your message has been received.";
+    if (document.body.classList.contains("dark-mode")) {
+        themeBtn.textContent = "Light Mode";
+    } else {
+        themeBtn.textContent = "Dark Mode";
+    }
 
-    this.reset();
 });
